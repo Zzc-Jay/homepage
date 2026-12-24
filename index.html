@@ -1,95 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="zengzhichao.png">
-<title>ZengZhichao</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZengZhichao · 游戏与工具</title>
+  <meta name="description" content="ZengZhichao 的个人小站。在云端飞行棋里掷骰起飞，和朋友玩泰和 K 包，探索大门塘，也可以打开 WiChat 和 FanTools。">
+  <link rel="icon" type="image/svg+xml" href="/assets/cat.svg">
+  <script>
+    try {
+      if (localStorage.getItem('zzc.theme') === 'night') document.documentElement.dataset.theme = 'night'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/css/style.css?v=flight1">
+  <script defer src="/js/main.js?v=flight1"></script>
 </head>
 <body>
-
-<div class="carousel" id="carousel">
-  <!-- Slides injected by JS -->
-  <div class="carousel-decor">
-    <div class="decor-circle decor-1"></div>
-    <div class="decor-circle decor-2"></div>
-    <div class="decor-circle decor-3"></div>
-  </div>
-</div>
-
-<!-- Main overlay content -->
-<main class="overlay">
-  <div class="brand">
-    <h1 class="brand-name">Zeng<span class="brand-accent">Zhichao</span></h1>
-    <p class="brand-tagline">Building tools that matter</p>
-  </div>
-
-  <nav class="nav-links">
-    <a href="https://wichat.zengzhichao.com" class="nav-card" target="_blank" rel="noreferrer">
-      <span class="nav-card-icon">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-        </svg>
-      </span>
-      <span class="nav-card-title">WiChat</span>
-      <span class="nav-card-desc">AI 智能助手</span>
+  <svg width="0" height="0" aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="heart" viewBox="0 0 13 12">
+        <path fill="#171e38" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/>
+        <path fill="#e42443" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/>
+        <path fill="#ff525f" d="M2 1h3v1h1v1h1V2h1V1h2v1h1v3h-1v1H9v1H8v1H7v1H5V8H3V7H2V6H1V2h1z"/>
+        <path fill="#fff7db" d="M2 2h2v1H3v1H2z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 16 16">
+        <path d="M4 1h11v11h-3V6h-1v2H9v2H7v2H5v2H3v1H1v-3h2v-2h2V8h2V6h2V4H4z"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 14 14">
+        <path fill="#ffbd25" d="M6 0h2v3h1v2h2v1h3v2h-3v1H9v2H8v3H6v-3H5V9H3V8H0V6h3V5h2V3h1z"/>
+        <path fill="#fffbb5" d="M6 2h2v3h1v1h3v2H9v1H8v3H6V9H5V8H2V6h3V5h1z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="wrap topbar">
+    <a class="brand" href="/" aria-label="ZengZhichao 首页">
+      <img class="mascot" src="/assets/cat.svg" alt="" width="52" height="48">
+      <img class="wordmark" src="/assets/wordmark.svg" alt="ZengZhichao" width="198" height="27">
     </a>
-    <a href="https://zengzhichao.com/fantools" class="nav-card" target="_blank" rel="noreferrer">
-      <span class="nav-card-icon">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+    <div class="controls">
+      <div class="lives" aria-hidden="true">
+        <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+      </div>
+      <button id="random" type="button" class="key" aria-label="随机打开一个作品" title="随机打开一个作品" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 3h1V2h14v1h1v14h-1v1H3v-1H2z" fill="#fff"/>
+          <path d="M2 0h16v2H2zM0 2h2v16H0zm18 0h2v16h-2zM2 18h16v2H2zM4 4h3v3H4zm9 0h3v3h-3zM4 13h3v3H4zm9 0h3v3h-3z" fill="#192441"/>
+          <path d="M8 8h4v4H8z" fill="#ff405d"/>
         </svg>
-      </span>
-      <span class="nav-card-title">FanTools</span>
-      <span class="nav-card-desc">编程工具合集</span>
-    </a>
-    <a href="https://kbao.zengzhichao.com" class="nav-card" target="_blank" rel="noreferrer">
-      <span class="nav-card-icon">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+        <span>随机逛逛</span>
+      </button>
+      <button id="theme" type="button" class="key" aria-label="切换夜间模式" title="切换夜间模式" hidden>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 22 22">
+          <path fill="#18213e" d="M8 1h5v2h-2v6h2v2h2v1h4v-2h2v5h-2v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V8h1V5h2V3h4z"/>
+          <path fill="#ffd241" d="M7 4h2v6h2v2h2v2h5v2h-2v2h-3v1H8v-1H5v-2H4v-2H3V8h2V6h2z"/>
+          <path fill="#192441" d="M17 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/>
         </svg>
-      </span>
-      <span class="nav-card-title">KBao</span>
-      <span class="nav-card-desc">泰和KBao</span>
-    </a>
-    <a href="https://zengzhichao.com/damentang" class="nav-card" target="_blank" rel="noreferrer">
-      <span class="nav-card-icon">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 22 22">
+          <path d="M10 0h2v4h-2zm0 18h2v4h-2zM0 10h4v2H0zm18 0h4v2h-4zM3 3h3v3H3zm13 0h3v3h-3zM3 16h3v3H3zm13 0h3v3h-3zM8 5h6v2h2v2h1v5h-2v2h-2v1H8v-2H6v-2H5V8h2V7h1z" fill="#ffbb36"/>
+          <path fill="#ffe876" d="M8 7h5v1h2v5h-2v2H9v-1H7V9h1z"/>
         </svg>
-      </span>
-      <span class="nav-card-title">DaMenTang</span>
-      <span class="nav-card-desc">跨时代中式惊悚解谜，带你身临其境</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <a class="project hero" href="/feixingqi/" target="_blank" rel="noopener noreferrer">
+      <div class="landscape" aria-hidden="true"></div>
+      <svg class="glint first" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="glint second" aria-hidden="true"><use href="#star"/></svg>
+      <div class="feature">
+        <span class="ribbon">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffeb62" d="M7 0h2v3h1v2h5v2h-2v2h-2v2h1v4h-2v-1H9v-1H7v1H6v1H4v-4h1V9H3V7H1V5h5V3h1z"/></svg>
+          新作上线
+        </span>
+        <h1><img src="/assets/title.svg" width="441" height="96" alt="云端飞行棋"></h1>
+        <p>3D 棋盘<span>·</span>人机对战<span>·</span>四人同屏</p>
+        <span class="play">
+          <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h2v1h2v1h2v2h2v1h2v1h2v2h-2v1H8v1H6v2H4v1H2v1H0z"/></svg>
+          开始游戏
+        </span>
+      </div>
     </a>
-  </nav>
-</main>
-
-<!-- Carousel dots -->
-<div class="carousel-dots" id="carouselDots">
-  <!-- Dots injected by JS -->
-</div>
-
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <img src="备案图标.png" alt="" class="beian-icon" width="20" height="20">
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">赣ICP备2026005927号</a>
-    <span class="footer-sep">|</span>
-    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=36082602000254" target="_blank" rel="noreferrer">赣公网安备36082602000254号</a>
-  </div>
-</footer>
-
-<!-- Easter egg overlay -->
-<div class="easteregg-overlay" id="eastereggOverlay">
-  <img src="keaizp.png" alt="" class="easteregg-img" draggable="false" />
-  <button class="easteregg-close" id="eastereggClose">
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  </button>
-</div>
-
-<script src="js/main.js"></script>
+    <section aria-labelledby="more">
+      <h2 id="more">
+        <svg aria-hidden="true" viewBox="0 0 26 22">
+          <path d="M2 1h9v2h2v1h10v2h2v14h-2v1H2v-1H0V3h2z"/>
+          <path fill="#faaa28" d="M2 3h8v2h2v1h11v12H2z"/>
+          <path fill="#fff8db" d="M4 7h17v4H4z"/>
+          <path d="M2 9h8V8h2V7h13v2h1v5h-1v6h-2v1H2v-1H1v-7H0V9z"/>
+          <path fill="#ffcf37" d="M2 11h9v-1h2V9h11v4h-1v6H3v-5H2z"/>
+          <path fill="#fff19c" d="M3 11h8v-1h2V9h10v2H13v1h-2v1H3z"/>
+        </svg>
+        更多作品
+      </h2>
+      <nav class="catalog" aria-label="更多作品">
+        <a class="project card" href="https://wichat.zengzhichao.com/" target="_blank" rel="noopener noreferrer">
+          <div class="cover"><img src="/assets/wichat.webp" width="720" height="360" alt=""></div>
+          <div class="caption"><h3>WiChat</h3><p>AI 智能助手</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        </a>
+        <a class="project card" href="/fantools/" target="_blank" rel="noopener noreferrer">
+          <div class="cover"><img src="/assets/fantools.webp" width="720" height="360" alt=""></div>
+          <div class="caption"><h3>FanTools</h3><p>编程工具合集</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        </a>
+        <a class="project card" href="https://kbao.zengzhichao.com/" target="_blank" rel="noopener noreferrer">
+          <div class="cover"><img src="/assets/kbao.webp" width="720" height="360" alt=""></div>
+          <div class="caption"><h3>KBao</h3><p>泰和地方扑克</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        </a>
+        <a class="project card" href="/damentang/" target="_blank" rel="noopener noreferrer">
+          <div class="cover"><img src="/assets/damentang.webp" width="720" height="360" alt=""></div>
+          <div class="caption"><h3>大门塘</h3><p>中式惊悚解谜</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        </a>
+      </nav>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span class="copyright">© <span id="year">2026</span> ZengZhichao</span>
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">赣ICP备2026005927号</a>
+      <span class="public">
+        <img src="/备案图标.png" class="beian-icon" width="16" height="16" alt="" draggable="false">
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=36082602000254" target="_blank" rel="noopener noreferrer">赣公网安备36082602000254号</a>
+      </span>
+    </div>
+  </footer>
+  <dialog id="egg" aria-label="隐藏彩蛋">
+    <img alt="小站彩蛋" draggable="false">
+    <form method="dialog"><button type="submit" aria-label="关闭彩蛋" class="key">×</button></form>
+  </dialog>
 </body>
 </html>
