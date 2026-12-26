@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /feixingqi/room
+Disallow: /feixingqi/health
+
+Sitemap: https://zengzhichao.com/sitemap.xml
