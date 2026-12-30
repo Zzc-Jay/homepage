@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="canonical" href="https://zengzhichao.com/">
   <title>ZengZhichao · 游戏与工具</title>
-  <meta name="description" content="ZengZhichao 的个人小站。在云端飞行棋里掷骰起飞，和朋友玩泰和 K 包，探索大门塘，也可以打开 WiChat 和 FanTools。">
+  <meta name="description" content="ZengZhichao 的个人小站。在云端飞行棋里掷骰起飞，和朋友玩泰和 K 包，探索《大门塘·回音》，也可以打开 WiChat 和 FanTools。">
   <link rel="icon" type="image/svg+xml" href="/assets/cat.svg">
   <script>
     try {
       if (localStorage.getItem('zzc.theme') === 'night') document.documentElement.dataset.theme = 'night'
     } catch {}
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=217332b7a5f3">
+  <link rel="stylesheet" href="/css/style.css?v=87a8ef9785d4">
   <script defer src="/js/main.js?v=8fbfd4c41206"></script>
 </head>
 <body>
@@ -106,10 +106,20 @@
           <div class="cover"><img src="/assets/kbao.webp" width="720" height="360" alt=""></div>
           <div class="caption"><h3>KBao</h3><p>泰和地方扑克</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
-        <a class="project card" href="/damentang/" target="_blank" rel="noopener noreferrer">
+        <div class="card damentang">
           <div class="cover"><img src="/assets/damentang.webp" width="720" height="360" alt=""></div>
-          <div class="caption"><h3>大门塘</h3><p>中式惊悚解谜</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
-        </a>
+          <div class="caption">
+            <h3>
+              <a class="project" href="/damentang/huiyin/" target="_blank" rel="noopener noreferrer">大门塘·回音</a>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </h3>
+            <p class="editions">
+              <span>其他版本</span>
+              <a href="/damentang/" aria-label="大门塘·借名" target="_blank" rel="noopener noreferrer">借名</a>
+              <a href="/damentang/old/" aria-label="大门塘旧版" target="_blank" rel="noopener noreferrer">旧版</a>
+            </p>
+          </div>
+        </div>
       </nav>
     </section>
   </main>

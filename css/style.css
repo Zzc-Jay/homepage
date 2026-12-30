@@ -82,7 +82,7 @@ svg { fill: currentColor }
 [data-theme="night"] .wordmark { filter: brightness(0) invert(1) }
 [data-theme="night"] .lives { border-color: #414867 }
 
-.project {
+.hero, .card {
   display: block;
   position: relative;
   overflow: hidden;
@@ -184,6 +184,31 @@ h2::after { margin-left: 8px }
   top: 22px;
   transition: transform .18s ease;
 }
+/* One project in the shuffle. The two earlier editions have separate tap targets. */
+.damentang { container-type: inline-size }
+.damentang .caption { position: static }
+.damentang h3 { display: flex; align-items: center; justify-content: space-between; gap: 3px }
+.damentang h3 svg { position: static; flex: none }
+.damentang .project { white-space: nowrap }
+.damentang .project::after { content: ""; position: absolute; inset: 0; z-index: 1 }
+.damentang:has(.project:focus-visible) { outline: 3px solid var(--ring); outline-offset: 7px }
+.damentang .project:focus-visible { outline-offset: 2px }
+.editions { display: flex; align-items: center; gap: 5px; white-space: nowrap }
+.editions a {
+  position: relative; z-index: 2; padding: 7px 6px; margin-block: -7px;
+  color: var(--ink); font-weight: 700; text-decoration: underline;
+  text-decoration-color: var(--dash); text-underline-offset: .22em;
+}
+.editions a:is(:hover,:focus-visible) { color: var(--ring); text-decoration-color: currentColor; outline-offset: -2px }
+@container (max-width: 184px) {
+  .editions { gap: 2px }
+  .editions a { padding-inline: 4px }
+}
+@container (max-width: 163px) {
+  .editions span { display: none }
+  .editions a:first-of-type { margin-left: -4px }
+}
+
 footer {
   color: var(--muted);
   position: relative;
