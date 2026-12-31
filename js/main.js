@@ -14,8 +14,14 @@ function updateSwitch() {
 
 theme.hidden = false
 updateSwitch()
-theme.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night'
+let requestedTheme = root.dataset.theme || 'day'
+theme.addEventListener('click', async () => {
+  const next = requestedTheme = requestedTheme === 'night' ? 'day' : 'night'
+  const image = new Image()
+  image.src = bannerUrl(next)
+  try { await image.decode() } catch { /* Allow CSS to retry. */ }
+  if (next !== requestedTheme) return
+  root.dataset.theme = next
   try { localStorage.setItem('zzc.theme', root.dataset.theme) } catch {}
   updateSwitch()
 })

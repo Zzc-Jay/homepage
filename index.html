@@ -11,9 +11,21 @@
     try {
       if (localStorage.getItem('zzc.theme') === 'night') document.documentElement.dataset.theme = 'night'
     } catch {}
+    function bannerUrl(mode) {
+      const large = matchMedia('(min-resolution: 1.2dppx)').matches
+      return mode === 'night'
+        ? (large ? '/assets/night.webp?v=af7663c6c895' : '/assets/night-1200.webp?v=dfe27e35b96d')
+        : (large ? '/assets/hero.webp?v=3f0d02222e42' : '/assets/hero-1200.webp?v=59aa0e6e2c6c')
+    }
+    const bannerHint = document.createElement('link')
+    bannerHint.rel = 'preload'
+    bannerHint.as = 'image'
+    bannerHint.fetchPriority = 'high'
+    bannerHint.href = bannerUrl(document.documentElement.dataset.theme)
+    document.head.append(bannerHint)
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=b8e09f8e0ce0">
-  <script defer src="/js/main.js?v=8fbfd4c41206"></script>
+  <link rel="stylesheet" href="/css/style.css?v=46e6a9360174">
+  <script defer src="/js/main.js?v=e81d730c9e85"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -95,19 +107,19 @@
       </h2>
       <nav class="catalog" aria-label="更多作品">
         <a class="project card" href="https://wichat.zengzhichao.com/" target="_blank" rel="noopener noreferrer">
-          <div class="cover"><img src="/assets/wichat.webp?v=4e3a899afb82" width="720" height="360" alt=""></div>
+          <div class="cover"><img src="/assets/wichat-576.webp?v=c10921f6bd26" srcset="/assets/wichat-384.webp?v=5ca148b8aba3 384w, /assets/wichat-576.webp?v=c10921f6bd26 576w, /assets/wichat-864.webp?v=3926ffee9306 864w, /assets/wichat.webp?v=2959a0d6079f 1152w" sizes="(max-width: 620px) min(46vw, 236px), (max-width: 800px) 45vw, min(22vw, 276px)" decoding="async" width="720" height="360" alt=""></div>
           <div class="caption"><h3>WiChat</h3><p>AI 智能助手</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
         <a class="project card" href="/fantools/" target="_blank" rel="noopener noreferrer">
-          <div class="cover"><img src="/assets/fantools.webp?v=203183a1c3e1" width="720" height="360" alt=""></div>
+          <div class="cover"><img src="/assets/fantools-576.webp?v=de658060b119" srcset="/assets/fantools-384.webp?v=99c70e7075bf 384w, /assets/fantools-576.webp?v=de658060b119 576w, /assets/fantools-864.webp?v=23decb0b681e 864w, /assets/fantools.webp?v=26f997be9a3e 1152w" sizes="(max-width: 620px) min(46vw, 236px), (max-width: 800px) 45vw, min(22vw, 276px)" decoding="async" width="720" height="360" alt=""></div>
           <div class="caption"><h3>FanTools</h3><p>编程工具合集</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
         <a class="project card" href="https://kbao.zengzhichao.com/" target="_blank" rel="noopener noreferrer">
-          <div class="cover"><img src="/assets/kbao.webp?v=2df31e42d6ba" width="720" height="360" alt=""></div>
+          <div class="cover"><img src="/assets/kbao-576.webp?v=cc4a62b59114" srcset="/assets/kbao-384.webp?v=937b9b6311bc 384w, /assets/kbao-576.webp?v=cc4a62b59114 576w, /assets/kbao-864.webp?v=d3d0bff75ab3 864w, /assets/kbao.webp?v=264c47a7029a 1152w" sizes="(max-width: 620px) min(46vw, 236px), (max-width: 800px) 45vw, min(22vw, 276px)" decoding="async" width="720" height="360" alt=""></div>
           <div class="caption"><h3>KBao</h3><p>泰和地方扑克</p><svg aria-hidden="true"><use href="#arrow"/></svg></div>
         </a>
         <div class="card damentang">
-          <div class="cover"><img src="/assets/damentang.webp?v=7b9ec70b3f89" width="720" height="360" alt=""></div>
+          <div class="cover"><img src="/assets/damentang-576.webp?v=c227b78614b9" srcset="/assets/damentang-384.webp?v=96acf52432ee 384w, /assets/damentang-576.webp?v=c227b78614b9 576w, /assets/damentang-864.webp?v=24ffb3a8f328 864w, /assets/damentang.webp?v=3912e1732963 1152w" sizes="(max-width: 620px) min(46vw, 236px), (max-width: 800px) 45vw, min(22vw, 276px)" decoding="async" width="720" height="360" alt=""></div>
           <div class="caption">
             <h3>
               <a class="project" href="/damentang/huiyin/" target="_blank" rel="noopener noreferrer">大门塘·回音</a>
